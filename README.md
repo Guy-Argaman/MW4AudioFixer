@@ -10,6 +10,22 @@ Voice Boost finds that stream, sends it through its own volume and clarity filte
 at whatever level you choose. It doesn't touch the game files or inject anything into the game. Closing
 it puts the sound back exactly as it was.
 
+## Install
+
+Linux only: it works on PipeWire, the sound system on SteamOS and most current distros. It should work
+with any copy of the game running through Proton or Wine.
+
+1. Install what it needs (Python 3, numpy, GTK 4 and libadwaita 1.4 or newer):
+
+   ```bash
+   sudo pacman -S python-gobject gtk4 libadwaita python-numpy                  # Arch, CachyOS, Manjaro
+   sudo dnf install python3-gobject gtk4 libadwaita python3-numpy              # Fedora
+   sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 python3-numpy       # Ubuntu 24.04+, Debian 13+
+   ```
+
+2. Download `MW4VoiceBoost-v0.1.0.zip` from the
+   [latest release](https://github.com/Guy-Argaman/MW4AudioFixer/releases/latest) and unzip it anywhere.
+
 ## Run it
 
 ```bash
@@ -59,4 +75,11 @@ and the ducking. It never touches the real game's streams.
 
 ## Needs
 
-PipeWire with WirePlumber, Python 3 with numpy, GTK 4 and libadwaita (PyGObject).
+PipeWire with WirePlumber, Python 3 with numpy, GTK 4 and libadwaita 1.4+ (PyGObject).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Share it, change it, make it better.
+
+Fan-made and unofficial. Not affiliated with or endorsed by Activision or Infinity Ward. Call of Duty and
+Modern Warfare are trademarks of their owners.
