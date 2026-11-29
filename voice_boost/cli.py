@@ -13,6 +13,7 @@ import sys
 import tempfile
 import threading
 
+from . import __version__
 from .engine import GAME_MATCH, Engine
 
 APP_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -88,6 +89,7 @@ def notify(text: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="voice-boost", description="Make character voices louder in Modern Warfare 4.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--headless", action="store_true", help="run without a window (Ctrl+C to stop)")
     parser.add_argument("--match", default=GAME_MATCH, help="part of the game's audio app name (default: %(default)s)")
     parser.add_argument("--output", help="play through this sink instead of the default output")
@@ -129,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         from .app import run
 
-        return run(engine)
+        return run(engine, args.prefix)
     finally:
         server.close()
         engine.stop()

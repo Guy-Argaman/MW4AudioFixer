@@ -5,3 +5,6 @@ __pycache__/
 # Your own settings (volumes, which stream is the voices) stay on your machine
 settings.json
 settings.json.tmp
+
+# Release downloads
+dist/
