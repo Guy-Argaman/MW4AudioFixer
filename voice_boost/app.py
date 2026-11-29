@@ -211,8 +211,14 @@ class Window(Adw.ApplicationWindow):
         return True
 
 
-def run(engine: Engine) -> int:
-    app = Adw.Application(application_id="local.mw4.VoiceBoost")
+def app_id(prefix: str) -> str:
+    """The desktop app ID. Test copies (another --prefix) get their own, so they don't hand off to the real one."""
+    base = "local.mw4.VoiceBoost"
+    return base if prefix == "voiceboost" else f"{base}.{prefix}"
+
+
+def run(engine: Engine, prefix: str = "voiceboost") -> int:
+    app = Adw.Application(application_id=app_id(prefix))
 
     def activate(application: Adw.Application) -> None:
         provider = Gtk.CssProvider()

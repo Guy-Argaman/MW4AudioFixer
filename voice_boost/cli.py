@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         from .app import run
 
-        return run(engine)
+        return run(engine, args.prefix)
     finally:
         server.close()
         engine.stop()

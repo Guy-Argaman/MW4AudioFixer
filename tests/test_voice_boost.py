@@ -142,6 +142,12 @@ class SettingsAndCommandsTest(unittest.TestCase):
             self.assertEqual(loaded.roles, {"4": "voices"})
             self.assertEqual(Settings.load(os.path.join(tmp, "missing.json")), Settings())
 
+    def test_test_copies_get_their_own_app_id(self):
+        from voice_boost.app import app_id
+
+        self.assertEqual(app_id("voiceboost"), "local.mw4.VoiceBoost")
+        self.assertEqual(app_id("vbtest"), "local.mw4.VoiceBoost.vbtest")
+
     def test_filter_conf_names_sinks_and_pins_test_output(self):
         conf = filter_conf("vbx", output="null_sink")
         for text in ('node.name = "vbx.voices"', 'node.name = "vbx.rest"', 'label = bq_peaking',
